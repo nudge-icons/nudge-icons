@@ -1,0 +1,88 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "ui": "stream",
+  "globalDependencies": ["pnpm-lock.yaml", "tsconfig.json"],
+  "tasks": {
+    "//#build:icons": {
+      "inputs": ["icons/**", "scripts/build-icons.ts", "scripts/lib/**"],
+      "outputs": [
+        "packages/react/src/generated/**",
+        "packages/vue/src/generated/**",
+        "packages/svg/icons/**",
+        "packages/svg/icons.json"
+      ]
+    },
+    "build": {
+      "dependsOn": ["//#build:icons"],
+      "outputs": ["dist/**"]
+    },
+    "//#check:treeshake": {
+      "dependsOn": ["@nudge-icons/react#build", "@nudge-icons/vue#build"],
+      "inputs": ["scripts/check-treeshake.ts", "packages/react/dist/**", "packages/vue/dist/**"]
+    },
+    "//#build:registry": {
+      "dependsOn": ["//#build:icons"],
+      "inputs": ["scripts/build-registry.ts", "scripts/lib/**", "packages/*/src/**"],
+      "outputs": ["apps/site/public/r/**"],
+      "env": ["SITE_URL", "REGISTRY_URL"]
+    },
+    "//#build:llms": {
+      "dependsOn": ["//#build:icons"],
+      "inputs": ["scripts/build-llms.ts", "scripts/lib/**", "apps/site/src/lib/docs.ts"],
+      "outputs": ["apps/site/public/llms.txt", "apps/site/public/llms-full.txt"],
+      "env": ["SITE_URL", "REGISTRY_URL"]
+    },
+    "typecheck": {
+      "dependsOn": ["//#build:icons"]
+    },
+    "@nudge-icons/site#typecheck": {
+      "dependsOn": ["//#build:icons"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/packages/react/src/**",
+        "$TURBO_ROOT$/scripts/lib/**"
+      ]
+    },
+    "@nudge-icons/storybook#typecheck": {
+      "dependsOn": ["//#build:icons"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/packages/react/src/**", "$TURBO_ROOT$/icons/**"],
+      "outputs": ["src/generated/**"]
+    },
+    "//#typecheck:root": {
+      "dependsOn": ["//#build:icons"],
+      "inputs": ["scripts/**", "eslint.config.js", "vitest.config.ts", "apps/site/src/lib/**"]
+    },
+    "//#test:unit": {
+      "dependsOn": ["//#build:icons"],
+      "inputs": [
+        "vitest.config.ts",
+        "scripts/**",
+        "packages/*/src/**",
+        "apps/site/src/**",
+        "packages/*/package.json"
+      ]
+    },
+    "@nudge-icons/storybook#build": {
+      "dependsOn": ["//#build:icons"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/packages/react/src/**", "$TURBO_ROOT$/icons/**"],
+      "outputs": ["storybook-static/**", "src/generated/**"]
+    },
+    "dev": {
+      "dependsOn": ["//#build:icons"],
+      "cache": false,
+      "persistent": true
+    },
+    "@nudge-icons/site#dev": {
+      "dependsOn": ["//#build:icons", "//#build:registry", "//#build:llms"],
+      "cache": false,
+      "persistent": true,
+      "passThroughEnv": ["SITE_URL", "REGISTRY_URL"]
+    },
+    "@nudge-icons/site#dev:root": {
+      "dependsOn": ["//#build:icons", "//#build:registry", "//#build:llms"],
+      "cache": false,
+      "persistent": true,
+      "passThroughEnv": ["SITE_URL", "REGISTRY_URL"]
+    }
+  }
+}
