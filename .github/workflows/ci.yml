@@ -24,6 +24,15 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # Turborepo's local cache, so tasks whose inputs did not change are replayed, not rerun.
+      # A new key every commit; the latest earlier cache of the same lockfile is restored.
+      - uses: actions/cache@v6
+        with:
+          path: .turbo/cache
+          key: turbo-check-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: |
+            turbo-check-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
+            turbo-check-${{ runner.os }}-
       - run: pnpm check:icons
       - run: pnpm check:packages
       - run: pnpm lint
@@ -62,6 +71,15 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # Turborepo's local cache, so tasks whose inputs did not change are replayed, not rerun.
+      # A new key every commit; the latest earlier cache of the same lockfile is restored.
+      - uses: actions/cache@v6
+        with:
+          path: .turbo/cache
+          key: turbo-storybook-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: |
+            turbo-storybook-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
+            turbo-storybook-${{ runner.os }}-
       - run: pnpm build:storybook
       - run: pnpm --filter @nudge-icons/storybook exec playwright install --with-deps chromium
       - run: pnpm e2e
@@ -88,6 +106,15 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # Turborepo's local cache, so tasks whose inputs did not change are replayed, not rerun.
+      # A new key every commit; the latest earlier cache of the same lockfile is restored.
+      - uses: actions/cache@v6
+        with:
+          path: .turbo/cache
+          key: turbo-storybook-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: |
+            turbo-storybook-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
+            turbo-storybook-${{ runner.os }}-
       - run: pnpm build:storybook
       - if: env.CHROMATIC_PROJECT_TOKEN != ''
         run: >
