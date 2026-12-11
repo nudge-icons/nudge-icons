@@ -15,6 +15,11 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+      # Storybook packages must share one version: a major bump to one of them alone
+      # breaks the Storybook build, so they come as one PR.
+      storybook:
+        patterns: ["storybook", "@storybook/*"]
+        update-types: [major]
 
   - package-ecosystem: github-actions
     directory: /
