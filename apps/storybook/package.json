@@ -14,7 +14,7 @@
     "@nudge-icons/svg": "workspace:*",
     "@playwright/test": "1.65.2",
     "@storybook/addon-mcp": "10.6.3",
-    "@storybook/react-vite": "10.6.3",
+    "@storybook/react-vite": "11.0.2",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "chromatic": "18.15.6",
