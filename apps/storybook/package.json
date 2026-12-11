@@ -13,7 +13,7 @@
     "@nudge-icons/react": "workspace:*",
     "@nudge-icons/svg": "workspace:*",
     "@playwright/test": "1.65.2",
-    "@storybook/addon-mcp": "10.6.3",
+    "@storybook/addon-mcp": "11.0.2",
     "@storybook/react-vite": "10.6.3",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
