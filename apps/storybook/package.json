@@ -17,7 +17,7 @@
     "@storybook/react-vite": "11.0.5",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "chromatic": "18.19.1",
+    "chromatic": "19.0.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "storybook": "11.0.5",
